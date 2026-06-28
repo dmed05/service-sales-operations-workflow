@@ -64,7 +64,7 @@ fi
 while IFS= read -r path; do
   lower="${path,,}"
   case "$lower" in
-    .env|*/.env|*.key|*.pem|*.p12|*.pfx|accounts/*|*/accounts/*|customer-data/*|*/customer-data/*|production-data/*|*/production-data/*|private/*|*/private/*|calendar-exports/*|*/calendar-exports/*|source-documents/*|*/source-documents/*)
+    .env|*/.env|*.key|*.pem|*.p12|*.pfx|*.pdf|*.doc|*.docx|*.eml|*.msg|*.csv|*.zip|*.jpg|*.jpeg|*.png|*.mp4|*.mov|accounts/*|*/accounts/*|customer-data/*|*/customer-data/*|production-data/*|*/production-data/*|private/*|*/private/*|calendar-exports/*|*/calendar-exports/*|source-documents/*|*/source-documents/*)
       fail "High-risk private-data path is tracked: $path"
       ;;
   esac

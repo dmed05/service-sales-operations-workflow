@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Synthetic human-reviewed service sales workflow demo">
+    <title>Service Sales Operations Workflow</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <p class="eyebrow">Fixture-only portfolio application</p>
+        <h1>Service Sales Operations Workflow</h1>
+        <p class="lede">Move inspection-led service work forward only when required facts and human approval are present.</p>
+        <div class="notice">Synthetic data only · In-memory state · No external services</div>
+      </header>
+
+      <section aria-labelledby="pipeline-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Controlled progression</p>
+            <h2 id="pipeline-title">Operational pipeline</h2>
+          </div>
+          <button id="reset" class="secondary" type="button">Reset fixtures</button>
+        </div>
+        <ol id="pipeline" class="pipeline" aria-label="Workflow stages"></ol>
+      </section>
+
+      <section aria-labelledby="cases-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Review queue</p>
+            <h2 id="cases-title">Synthetic cases</h2>
+          </div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </div>
+        <div id="cases" class="case-grid"></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

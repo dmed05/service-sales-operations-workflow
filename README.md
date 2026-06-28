@@ -1,56 +1,106 @@
-# REPLACE_ME_PROJECT_NAME
+# Service Sales Operations Workflow
 
-REPLACE_ME_ONE_SENTENCE_DESCRIPTION
+A fixture-only application demonstrating a human-reviewed workflow for commercial service sales operations.
 
-> Privacy note: REPLACE_ME_STATE_THAT_ALL_PUBLIC_EXAMPLES_ARE_SYNTHETIC
+> Privacy note: every account, contact, schedule, price, and event in this repository is synthetic.
 
 ## The Problem
 
-REPLACE_ME_DESCRIBE_THE_OPERATIONAL_PROBLEM_WITHOUT_CUSTOMER_NAMES_OR_PRIVATE_DETAILS
+Inspection-led service sales move through several operational handoffs: intake, inspection, proposal, scheduling, field execution, and accounts receivable. When facts and approvals are scattered across messages and documents, teams can accidentally treat an assumption as a commitment or advance work before required details are confirmed.
 
 ## What I Built
 
-REPLACE_ME_EXPLAIN_THE_SYSTEM_WORKFLOW_OR_APPLICATION_YOU_DESIGNED
+I built a small Node.js application that models the workflow as an explicit state machine. It includes:
 
-Include concrete components such as:
+- six operational lanes from intake through payment follow-up;
+- stage-specific prerequisite validation;
+- a named human-review gate before every transition;
+- an append-only audit trail;
+- synthetic ready and blocked scenarios;
+- a fixture-only browser dashboard and JSON API; and
+- automated workflow, API, privacy, and publication checks.
 
-- inputs and outputs;
-- workflow stages or architecture;
-- validation and safety controls;
-- human-review boundaries; and
-- tests or verification.
+The application is deterministic and requires no credentials or external services.
 
 ## Operational Impact
 
-REPLACE_ME_EXPLAIN_HOW_THE_PROJECT_SUPPORTED_YOUR_WORK
+The workflow makes the next action, missing facts, and approval boundary visible in one place. It supports more consistent handoffs and reduces the risk of confirming pricing, schedules, field work, or payment status before the supporting information is available.
 
-Use specific but defensible before-and-after comparisons. Do not claim measured
-time, cost, quality, or revenue improvements unless you have evidence.
+This repository demonstrates the operating pattern; it does not claim measured revenue, time, or conversion improvements.
 
 ## My Role and Design Decisions
 
-REPLACE_ME_DESCRIBE_YOUR_PERSONAL_CONTRIBUTION_AND_THE_REASONS_FOR_KEY_DECISIONS
+I designed the stage model, prerequisite contracts, review gate, audit events, synthetic fixtures, browser interface, and publication controls.
+
+Key decisions:
+
+- **Deterministic public demo:** the application does not call an AI provider, so reviewers can run it without credentials or usage costs.
+- **Facts before transitions:** each lane has explicit requirements instead of relying on prompt wording alone.
+- **Human accountability:** every successful transition records the reviewer and timestamp.
+- **Clean-room publication:** the public design was recreated from generic process knowledge; no operational repository, customer artifact, or Git history was transferred.
 
 ## Workflow or Architecture
 
-REPLACE_ME_ADD_A_SMALL_DIAGRAM_OR_NUMBERED_FLOW_WHEN_IT_IMPROVES_CLARITY
+```text
+synthetic intake
+      ↓
+inspection review
+      ↓
+proposal approval
+      ↓
+scheduling confirmation
+      ↓
+operations handoff
+      ↓
+AR follow-up
+      ↓
+complete
+
+Every arrow requires validated facts + named human approval.
+```
+
+The browser calls a local fixture API. Successful transitions update only in-memory state and append an audit event. Restarting or resetting the demo restores the original synthetic fixtures.
 
 ## Quick Start
 
-REPLACE_ME_ADD_TESTED_SETUP_AND_RUN_COMMANDS
+Requires Node.js 20 or newer.
+
+```bash
+npm test
+npm start
+```
+
+Open <http://localhost:5060>.
+
+Run the publication policy separately:
+
+```bash
+npm run security
+```
 
 ## Privacy Boundary
 
-This public repository must not contain customer records, employee information,
-live schedules, contracts, invoices, credentials, private source documents, or
-production exports. Use only synthetic fixtures and public-safe documentation.
+This public repository contains no customer records, employee information, live schedules, contracts, invoices, credentials, private source documents, production exports, photographs, or recordings. The server accepts only interactions with bundled synthetic fixtures and does not provide an upload or free-text intake route.
 
 See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
 ## Validation
 
-REPLACE_ME_LIST_THE_TESTS_AND_PUBLICATION_CHECKS_USED
+Automated tests verify:
+
+- the required stage order;
+- blocked transitions when facts are missing;
+- named human approval;
+- immutable fixture construction and audit events;
+- fixture-only API behavior and reset behavior; and
+- rejection of unknown routes and oversized request bodies.
+
+GitHub Actions runs the same tests and portfolio privacy policy on every pull request and push to `main`.
 
 ## Status
 
-REPLACE_ME_STATE_WHAT_IS_IMPLEMENTED_AND_WHAT_REMAINS
+Portfolio reference implementation. The state machine, fixture API, dashboard, review gate, audit trail, tests, and publication controls are implemented. Production authentication, persistent storage, external integrations, and AI generation are intentionally out of scope.
+
+## License
+
+MIT
