@@ -2,6 +2,10 @@
 
 This repository is intended for public portfolio work.
 
+The included organizations, locations, roles, findings, schedules, approvals,
+and audit events are invented for this demonstration. The application has no
+upload route, production connector, analytics service, or persistent database.
+
 ## Never Commit
 
 - real customer, employee, vendor, account, or site information;
